@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Grand | Restaurant Menu</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #e9dcc5;
+  color: #29231e;
+}
+
+/* NAVBAR */
+nav {
+  background: #080808;
+  color: white;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #e9d4b0;
+}
+
+.book-btn {
+  background: #d8c19a;
+  color: #17120c;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 45px 15px 30px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  letter-spacing: 3px;
+  color: #3a2b1d;
+}
+
+.hero p {
+  margin-top: 12px;
+  color: #665342;
+}
+
+/* CUSTOMER DETAILS */
+.details {
+  background: #fff9ef;
+  margin: 15px;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px #00000012;
+}
+
+.details h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.details input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 12px;
+  border: 1px solid #c7b89f;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+}
+
+/* MENU */
+.menu-title {
+  text-align: center;
+  margin: 30px 0 20px;
+  font-size: 27px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  padding: 15px;
+}
+
+.food-card {
+  background: #fffaf1;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px #00000018;
+  animation: appear 0.8s ease both;
+  transition: transform .3s;
+}
+
+.food-card:hover {
+  transform: translateY(-7px);
+}
+
+.food-img {
+  height: 130px;
+  background: linear-gradient(135deg,#cbb28a,#f3e6cf);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 65px;
+}
+
+.food-info {
+  padding: 13px;
+}
+
+.food-info h3 {
+  font-size: 16px;
+  min-height: 38px;
+}
+
+.price {
+  color: #98713d;
+  font-size: 19px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.add-btn {
+  background: #17130f;
+  color: #e9d4b0;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CART */
+.cart {
+  background: #fff9ef;
+  margin: 15px;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.cart h2 {
+  margin-bottom: 15px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd0ba;
+}
+
+.qty button {
+  padding: 4px 9px;
+  background: #211b15;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.total {
+  font-size: 21px;
+  font-weight: bold;
+  margin: 18px 0;
+}
+
+.order-btn {
+  background: #cbb18a;
+  color: #17120c;
+  border: none;
+  width: 100%;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+  margin-top: 35px;
+  padding: 30px 15px;
+  background: #080808;
+  color: #e9d4b0;
+  text-align: center;
+}
+
+footer p {
+  margin-top: 10px;
+  color: #c5b9a6;
+}
+
+/* LOCATION SCREEN */
+#locationScreen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+}
+
+#locationScreen h1 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+#locationScreen p {
+  line-height: 1.6;
+}
+
+#retryBtn {
+  margin-top: 20px;
+  background: #cbb18a;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- GPS ACCESS SCREEN -->
+<div id="locationScreen">
+  <h1>THE GRAND</h1>
+  <p id="locationMessage">
+    Please allow location access to enter our restaurant menu.
+  </p>
+  <button id="retryBtn" onclick="checkLocation()">
+    Verify Location
+  </button>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="website" style="display:none">
+
+<nav>
+  <div class="logo">THE GRAND</div>
+  <button class="book-btn" onclick="bookTable()">
+    Book Table
+  </button>
+</nav>
+
+<section class="hero">
+  <h1>THE GRAND</h1>
+  <p>Experience Great Food & Great Moments</p>
+  <p>Welcome to our digital menu</p>
+</section>
+
+<section class="details">
+  <h2>Customer Details</h2>
+  <input type="text" id="customerName"
+         placeholder="Enter Your Name" required>
+
+  <input type="number" id="tableNumber"
+         placeholder="Enter Table Number" min="1" required>
+</section>
+
+<h2 class="menu-title">Our Special Menu</h2>
+
+<section class="menu">
+
+  <div class="food-card">
+    <div class="food-img">🍗</div>
+    <div class="food-info">
+      <h3>Chicken Paneer</h3>
+      <div class="price">₹150</div>
+      <button class="add-btn" onclick="addItem(0)">ADD +</button>
+    </div>
+  </div>
+
+  <div class="food-card">
+    <div class="food-img">🍛</div>
+    <div class="food-info">
+      <h3>Chicken Mandhi</h3>
+      <div class="price">₹599</div>
+      <button class="add-btn" onclick="addItem(1)">ADD +</button>
+    </div>
+  </div>
+
+  <div class="food-card">
+    <div class="food-img">🥟</div>
+    <div class="food-info">
+      <h3>Chicken Momo</h3>
+      <div class="price">₹70</div>
+      <button class="add-btn" onclick="addItem(2)">ADD +</button>
+    </div>
+  </div>
+
+  <div class="food-card">
+    <div class="food-img">🍕</div>
+    <div class="food-info">
+      <h3>Chicken Pizza</h3>
+      <div class="price">₹200</div>
+      <button class="add-btn" onclick="addItem(3)">ADD +</button>
+    </div>
+  </div>
+
+</section>
+
+<section class="cart">
+  <h2>🛒 Your Cart</h2>
+  <div id="cartItems">Your cart is empty.</div>
+  <div class="total" id="total">Total: ₹0</div>
+
+  <button class="order-btn" onclick="sendOrder()">
+    ORDER ON WHATSAPP
+  </button>
+</section>
+
+<footer>
+  <h2>THE GRAND</h2>
+  <p>Good Food. Great Experience.</p>
+  <p>Thank you for visiting us!</p>
+  <p>© 2026 THE GRAND Restaurant</p>
+</footer>
+
+</div>
+
+<script>
+
+// =================================
+// RESTAURANT GPS LOCATION
+// =================================
+
+// IMPORTANT:
+// Replace these with your restaurant's
+// actual GPS coordinates.
+
+const restaurantLat = 0; // Replace latitude
+const restaurantLon = 0; // Replace longitude
+
+const allowedRadius = 100;
+
+// =================================
+// WHATSAPP NUMBER
+// =================================
+
+const restaurantWhatsApp = "916205134200";
+
+// =================================
+// MENU DATA
+// =================================
+
+const foods = [
+  {name: "Chicken Paneer", price: 150},
+  {name: "Chicken Mandhi", price: 599},
+  {name: "Chicken Momo", price: 70},
+  {name: "Chicken Pizza", price: 200}
+];
+
+let cart = {};
+
+// =================================
+// GPS DISTANCE CALCULATION
+// =================================
+
+function getDistance(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const rad = x => x * Math.PI / 180;
+
+  const dLat = rad(lat2 - lat1);
+  const dLon = rad(lon2 - lon1);
+
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(rad(lat1)) *
+    Math.cos(rad(lat2)) *
+    Math.sin(dLon / 2) ** 2;
+
+  return R * 2 * Math.atan2(
+    Math.sqrt(a),
+    Math.sqrt(1 - a)
+  );
+}
+
+// =================================
+// CHECK CUSTOMER LOCATION
+// =================================
+
+function checkLocation() {
+
+  const message = document.getElementById("locationMessage");
+
+  if (!navigator.geolocation) {
+    message.innerText = "Your browser does not support GPS.";
+    return;
+  }
+
+  if (restaurantLat === 0 && restaurantLon === 0) {
+    message.innerText =
+      "Restaurant GPS coordinates have not been configured yet.";
+    return;
+  }
+
+  message.innerText = "Checking your location...";
+
+  navigator.geolocation.getCurrentPosition(
+
+    position => {
+
+      const distance = getDistance(
+        restaurantLat,
+        restaurantLon,
+        position.coords.latitude,
+        position.coords.longitude
+      );
+
+      if (distance <= allowedRadius) {
+
+        document.getElementById("locationScreen").style.display = "none";
+        document.getElementById("website").style.display = "block";
+
+      } else {
+
+        message.innerText =
+          "Access Restricted! This menu is available only within 100 metres of The Grand Restaurant. Your approximate distance: " +
+          Math.round(distance) + " metres.";
+
+      }
+    },
+
+    error => {
+
+      message.innerText =
+        "Location permission is required. Please enable GPS and allow location access.";
+
+    },
+
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 0
+    }
+  );
+}
+
+// =================================
+// ADD FOOD TO CART
+// =================================
+
+function addItem(index) {
+
+  if (!cart[index]) {
+    cart[index] = 0;
+  }
+
+  cart[index]++;
+
+  updateCart();
+}
+
+// =================================
+// UPDATE CART
+// =================================
+
+function updateCart() {
+
+  const cartItems = document.getElementById("cartItems");
+
+  cartItems.innerHTML = "";
+
+  let total = 0;
+
+  Object.keys(cart).forEach(index => {
+
+    const food = foods[index];
+    const qty = cart[index];
+    const subtotal = food.price * qty;
+
+    total += subtotal;
+
+    cartItems.innerHTML += `
+      <div class="cart-item">
+        <div>
+          <b>${food.name}</b><br>
+          ₹${food.price} × ${qty} = ₹${subtotal}
+        </div>
+
+        <div class="qty">
+          <button onclick="changeQty(${index},-1)">−</button>
+          ${qty}
+          <button onclick="changeQty(${index},1)">+</button>
+        </div>
+      </div>
+    `;
+
+  });
+
+  if (Object.keys(cart).length === 0) {
+    cartItems.innerText = "Your cart is empty.";
+  }
+
+  document.getElementById("total").innerText =
+    "Total: ₹" + total;
+}
+
+// =================================
+// CHANGE QUANTITY
+// =================================
+
+function changeQty(index, change) {
+
+  cart[index] += change;
+
+  if (cart[index] <= 0) {
+    delete cart[index];
+  }
+
+  updateCart();
+}
+
+// =================================
+// SEND ORDER TO WHATSAPP
+// =================================
+
+function sendOrder() {
+
+  const name = document.getElementById("customerName").value.trim();
+  const table = document.getElementById("tableNumber").value.trim();
+
+  if (!name || !table || Number(table) < 1) {
+    alert("Please enter your name and valid table number.");
+    return;
+  }
+
+  if (Object.keys(cart).length === 0) {
+    alert("Please add food to your cart first.");
+    return;
+  }
+
+  let total = 0;
+
+  let message = "🍽️ *NEW ORDER - THE GRAND*%0A%0A";
+
+  message += "👤 Customer: " + encodeURIComponent(name) + "%0A";
+  message += "🪑 Table No: " + encodeURIComponent(table) + "%0A%0A";
+
+  message += "*ORDER DETAILS*%0A";
+
+  Object.keys(cart).forEach(index => {
+
+    const food = foods[index];
+    const qty = cart[index];
+    const subtotal = food.price * qty;
+
+    total += subtotal;
+
+    message +=
+      encodeURIComponent(food.name) +
+      " x " + qty +
+      " = ₹" + subtotal + "%0A";
+
+  });
+
+  message += "%0A*TOTAL: ₹" + total + "*";
+  message += "%0A%0AThank you!";
+
+  const url =
+    "https://wa.me/" +
+    restaurantWhatsApp +
+    "?text=" + message;
+
+  window.open(url, "_blank");
+
+}
+
+// =================================
+// TABLE BOOKING
+// =================================
+
+function bookTable() {
+
+  const message =
+    "Hello The Grand Restaurant! I would like to book a table.";
+
+  window.open(
+    "https://wa.me/" +
+    restaurantWhatsApp +
+    "?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+// Initial location check
+checkLocation();
+
+</script>
+
+</body>
+</html>
+    
